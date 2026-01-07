@@ -1,0 +1,221 @@
+/* Tambahkan di bagian paling atas CSS */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Tambahkan efek muncul perlahan untuk kartu produk */
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, opacity 0.4s ease; /* Transisi halus */
+    opacity: 0; /* Awalnya tidak terlihat untuk animasi */
+    transform: translateY(20px); /* Awalnya agak ke bawah */
+}
+
+/* Kelas ini akan ditambahkan oleh JavaScript saat user scroll */
+.product-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Efek halus pada tombol */
+.btn-primary, .btn-wa {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(93, 64, 55, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffde7; /* Kuning sangat muda untuk kontras */
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #fdd835; /* Kuning cerah */
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: #5d4037;
+}
+
+.hero {
+    background-color: #fdd835;
+    padding: 100px 5%;
+    text-align: center;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: #5d4037;
+    margin-bottom: 10px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #5d4037;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 25px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.products {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.products h2 {
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #5d4037;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-img {
+    font-size: 80px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-weight: bold;
+    color: #fbc02d;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.btn-wa {
+    background-color: #25D366; /* Warna Khas WhatsApp */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.btn-wa:hover {
+    background-color: #128C7E;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #5d4037;
+    color: white;
+    margin-top: 50px;
+}
+.contact-info {
+    background-color: #fff9c4;
+    padding: 60px 5%;
+    text-align: center;
+    border-top: 2px dashed #fbc02d;
+}
+
+.contact-info h2 {
+    margin-bottom: 30px;
+    color: #5d4037;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column; /* Ini yang bikin susun ke bawah */
+    align-items: center;    /* Supaya konten tetap di tengah */
+    gap: 25px;              /* Jarak antar item */
+    max-width: 500px;
+    margin: 0 auto;         /* Centering container */
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    text-align: left;       /* Teks di dalam box rata kiri agar rapi */
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    width: 100%;            /* Lebar penuh sesuai container */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.contact-item .icon {
+    font-size: 24px;
+    margin-right: 20px;
+}
+
+.contact-item strong {
+    display: block;
+    font-size: 1.1rem;
+    color: #5d4037;
+}
+
+.contact-item p {
+    margin: 0;
+    color: #795548;
+}
+
+.contact-item a {
+    color: #e65100;
+    text-decoration: none;
+}
+.cake-img {
+    width: 100%;           /* Lebar gambar mengikuti kotak kartu */
+    height: 200px;         /* Tinggi tetap agar seragam */
+    object-fit: cover;     /* Gambar akan terpotong rapi tanpa gepeng */
+    border-radius: 10px;   /* Sudut gambar melengkung */
+    margin-bottom: 15px;
+}
+
+/* Tambahan: pastikan product-card tidak terlalu lebar */
+.product-card {
+    background: white;
+    padding: 15px;         /* Padding diperkecil sedikit */
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+}
